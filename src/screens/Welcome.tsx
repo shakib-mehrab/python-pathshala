@@ -1,6 +1,8 @@
+import { ArrowRight } from "lucide-react";
+import { PyBot } from "../components/Icons";
 import { useState } from "react";
 import { setName } from "../lib/progress";
-import { authErrorBn, resetPassword, signIn, signUp } from "../lib/firebase";
+import { authErrorBn, signIn, signUp } from "../lib/auth";
 import { ThemeToggle } from "../components/TopBar";
 
 const input =
@@ -13,7 +15,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         <ThemeToggle />
       </div>
       <div className="card p-8 sm:p-10 max-w-md w-full text-center pop">
-        <div className="text-7xl bob">🤖</div>
+        <PyBot className="size-24 mx-auto" float />
         <h1 className="text-3xl font-bold mt-4">পাইথন পাঠশালা</h1>
         <p className="text-soft mt-2 text-lg">আমি পাইবট। চলো একসাথে Python শিখি!</p>
         {children}
@@ -37,7 +39,7 @@ export function Welcome() {
         <label className="block text-left font-semibold mb-2">তোমার নাম কী?</label>
         <input autoFocus value={name} onChange={(e) => setN(e.target.value)} placeholder="যেমন: রাফি" className={input} />
         <button className="btn-primary w-full mt-5 text-lg" disabled={!name.trim()}>
-          শুরু করি 🚀
+          শুরু করি <ArrowRight className="size-5" />
         </button>
       </form>
     </Shell>
@@ -51,13 +53,11 @@ export function AuthScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    setInfo("");
     if (mode === "up" && !name.trim()) return setError("তোমার নাম লেখো।");
     setBusy(true);
     try {
@@ -67,18 +67,6 @@ export function AuthScreen() {
       setError(authErrorBn(err));
     }
     setBusy(false);
-  }
-
-  async function forgot() {
-    setError("");
-    setInfo("");
-    if (!email.trim()) return setError("আগে উপরে তোমার ইমেইল লেখো।");
-    try {
-      await resetPassword(email.trim());
-      setInfo("ইমেইলে পাসওয়ার্ড বদলানোর লিংক পাঠানো হয়েছে।");
-    } catch (err) {
-      setError(authErrorBn(err));
-    }
   }
 
   return (
@@ -91,8 +79,7 @@ export function AuthScreen() {
             onClick={() => {
               setMode(m);
               setError("");
-              setInfo("");
-            }}
+                      }}
             className={`rounded-xl py-2 cursor-pointer transition ${mode === m ? "bg-surface shadow text-ink" : "text-soft"}`}
           >
             {m === "in" ? "লগ ইন" : "নতুন অ্যাকাউন্ট"}
@@ -121,15 +108,9 @@ export function AuthScreen() {
           autoComplete={mode === "up" ? "new-password" : "current-password"}
         />
         {error && <p className="text-coral font-semibold">{error}</p>}
-        {info && <p className="text-mint-dark font-semibold">{info}</p>}
         <button className="btn-primary w-full text-lg" disabled={busy}>
-          {busy ? "একটু দাঁড়াও..." : mode === "up" ? "অ্যাকাউন্ট খুলি 🚀" : "ঢুকি 🚀"}
+          {busy ? "একটু দাঁড়াও..." : mode === "up" ? "অ্যাকাউন্ট খুলি" : "ঢুকি"}
         </button>
-        {mode === "in" && (
-          <button type="button" onClick={forgot} className="w-full text-sm text-soft hover:text-ink cursor-pointer py-1">
-            পাসওয়ার্ড ভুলে গেছো?
-          </button>
-        )}
       </form>
     </Shell>
   );
@@ -139,7 +120,7 @@ export function Splash() {
   return (
     <div className="min-h-screen grid place-items-center">
       <div className="text-center">
-        <div className="text-6xl bob">🤖</div>
+        <PyBot className="size-20 mx-auto" float />
         <p className="text-soft mt-3 animate-pulse">লোড হচ্ছে...</p>
       </div>
     </div>

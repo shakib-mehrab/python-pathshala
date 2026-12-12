@@ -1,3 +1,5 @@
+import { PYBOT_SRC } from "../components/Icons";
+import { ArrowLeft, Check, Copy, Download, ExternalLink, FileCode2, Lock, Share2, Trophy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { course } from "../content/course";
 import { setNameEn, useProgress } from "../lib/progress";
@@ -12,6 +14,15 @@ const GOLD = "#b8892b";
 const GOLD_LIGHT = "#e3c27a";
 const INK = "#2a2f45";
 const MUTED = "#6b6f85";
+
+function loadBot(): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = PYBOT_SRC;
+  });
+}
 
 type CertData = { name: string; project: string; skills: string[]; date: string; id: string };
 
@@ -65,7 +76,7 @@ function corner(ctx: CanvasRenderingContext2D, x: number, y: number, sx: number,
   ctx.restore();
 }
 
-function seal(ctx: CanvasRenderingContext2D, cx: number, cy: number, year: string) {
+function seal(ctx: CanvasRenderingContext2D, cx: number, cy: number, year: string, bot: HTMLImageElement | null) {
   // ribbons
   ctx.fillStyle = NAVY;
   for (const dx of [-38, 38]) {
@@ -103,15 +114,21 @@ function seal(ctx: CanvasRenderingContext2D, cx: number, cy: number, year: strin
 
   ctx.fillStyle = NAVY;
   ctx.textAlign = "center";
-  ctx.font = "700 40px 'Playfair Display'";
-  ctx.fillText("Py", cx, cy + 4);
+  if (bot) {
+    ctx.beginPath();
+    ctx.arc(cx, cy - 2, 34, 0, Math.PI * 2);
+    ctx.fillStyle = "#fffaf0";
+    ctx.fill();
+    ctx.drawImage(bot, cx - 26, cy - 28, 52, 52);
+    ctx.fillStyle = NAVY;
+  }
   ctx.font = "600 13px Inter";
-  spaced(ctx, "PATHSHALA", cx + 3, cy + 30, 3);
+  spaced(ctx, "PATHSHALA", cx + 3, cy + 50, 3);
   ctx.font = "600 13px Inter";
-  spaced(ctx, `★ ${year} ★`, cx + 2, cy - 34, 2);
+  spaced(ctx, `★ ${year} ★`, cx + 2, cy - 44, 2);
 }
 
-function drawCert(c: HTMLCanvasElement, d: CertData) {
+function drawCert(c: HTMLCanvasElement, d: CertData, bot: HTMLImageElement | null) {
   const ctx = c.getContext("2d")!;
   ctx.clearRect(0, 0, W, H);
 
@@ -124,11 +141,9 @@ function drawCert(c: HTMLCanvasElement, d: CertData) {
 
   // faint watermark
   ctx.save();
-  ctx.globalAlpha = 0.04;
+  ctx.globalAlpha = 0.05;
   ctx.fillStyle = NAVY;
-  ctx.font = "700 520px 'Playfair Display'";
-  ctx.textAlign = "center";
-  ctx.fillText("Py", W / 2, H / 2 + 190);
+  if (bot) ctx.drawImage(bot, W / 2 - 300, H / 2 - 330, 600, 600);
   ctx.restore();
 
   // frames
@@ -216,7 +231,7 @@ function drawCert(c: HTMLCanvasElement, d: CertData) {
   };
   col(380, d.date, "DATE OF COMPLETION", "600 28px 'Playfair Display'");
   col(W - 380, d.id, "CERTIFICATE ID", "600 24px Inter");
-  seal(ctx, W / 2, fy - 40, d.date.slice(-4));
+  seal(ctx, W / 2, fy - 40, d.date.slice(-4), bot);
 }
 
 export function Certificate({ id }: { id: string }) {
@@ -253,7 +268,8 @@ export function Certificate({ id }: { id: string }) {
       document.fonts.load("600 26px Inter"),
     ])
       .catch(() => {})
-      .then(() => drawCert(c, data));
+      .then(() => loadBot())
+      .then((bot) => drawCert(c, data, bot));
   }, [ch, nameEn, date, certId, complete]);
 
   if (!ch?.project || !last) {
@@ -264,9 +280,9 @@ export function Certificate({ id }: { id: string }) {
     return (
       <div className="min-h-screen grid place-items-center p-6 text-center">
         <div className="card p-8 max-w-sm">
-          <div className="text-5xl">🔒</div>
+          <Lock className="size-12 mx-auto text-soft" />
           <p className="mt-3 text-lg font-semibold">প্রজেক্টের সব ধাপ শেষ করলে সার্টিফিকেট পাবে!</p>
-          <button className="btn-blue mt-5" onClick={() => go("")}>← ফিরে যাও</button>
+          <button className="btn-blue mt-5" onClick={() => go("")}><ArrowLeft className="size-4" /> ফিরে যাও</button>
         </div>
       </div>
     );
@@ -278,8 +294,8 @@ export function Certificate({ id }: { id: string }) {
 
   const post =
     lang === "bn"
-      ? `Python দিয়ে আমার নতুন প্রজেক্ট: ${pj.name} 🎉\n\nআমি এখন Python প্রোগ্রামিং শিখছি। এই প্রজেক্টের পুরো কোড আমি নিজে লিখেছি। এখানে ব্যবহার করেছি ${pj.skills.join(", ")}।\n\nসামনে আরো প্রজেক্ট আসছে!\n\n#Python #Programming #LearnToCode #Bangladesh`
-      : `I just finished a new Python project: ${pj.nameEn} 🎉\n\nI'm learning Python, and I wrote all of the code for this one myself. It uses ${pj.skillsEn.join(", ")}.\n\nMore projects coming soon!\n\n#Python #Programming #LearnToCode #Bangladesh`;
+      ? `Python দিয়ে আমার নতুন প্রজেক্ট: ${pj.name}\n\nআমি এখন Python প্রোগ্রামিং শিখছি। এই প্রজেক্টের পুরো কোড আমি নিজে লিখেছি। এখানে ব্যবহার করেছি ${pj.skills.join(", ")}।\n\nসামনে আরো প্রজেক্ট আসছে!\n\n#Python #Programming #LearnToCode #Bangladesh`
+      : `I just finished a new Python project: ${pj.nameEn}\n\nI'm learning Python, and I wrote all of the code for this one myself. It uses ${pj.skillsEn.join(", ")}.\n\nMore projects coming soon!\n\n#Python #Programming #LearnToCode #Bangladesh`;
 
   function download(name: string, href: string) {
     const a = document.createElement("a");
@@ -292,10 +308,10 @@ export function Certificate({ id }: { id: string }) {
 
   return (
     <div className="min-h-screen pb-16">
-      <TopBar left={<button onClick={() => go("")} className="btn-ghost !px-3 !py-2 !rounded-xl text-sm">← হোম</button>} />
+      <TopBar left={<button onClick={() => go("")} className="btn-ghost !px-3 !py-2 !rounded-xl text-sm"><ArrowLeft className="size-4" /> হোম</button>} />
       <main className="mx-auto max-w-4xl px-4 pt-6 space-y-6">
         <div className="text-center">
-          <div className="text-5xl">🏆</div>
+          <Trophy className="size-14 mx-auto text-sun" />
           <h1 className="text-3xl font-bold mt-2">অভিনন্দন, {p.name}!</h1>
           <p className="text-soft mt-1">তুমি "{pj.name}" বানিয়ে ফেলেছো। এবার সবাইকে দেখাও!</p>
         </div>
@@ -322,20 +338,20 @@ export function Certificate({ id }: { id: string }) {
               download(`certificate_${fileBase}.png`, canvas.current!.toDataURL("image/png"));
             }}
           >
-            🖼️ সার্টিফিকেট ডাউনলোড
+            <Download className="size-5" /> সার্টিফিকেট ডাউনলোড
           </button>
           <button
             className="btn-ghost"
             onClick={() => download(`${fileBase}.py`, URL.createObjectURL(new Blob([finalCode], { type: "text/x-python" })))}
           >
-            🐍 আমার কোড ডাউনলোড (.py)
+            <FileCode2 className="size-5" /> আমার কোড ডাউনলোড (.py)
           </button>
         </div>
         {nameMissing && <p className="text-center text-sunink -mt-3">ডাউনলোডের আগে উপরে ইংরেজিতে নাম লেখো।</p>}
 
         <section className="card p-5">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <h2 className="font-bold text-lg">💼 LinkedIn এ শেয়ার করো</h2>
+            <h2 className="font-bold text-lg"><span className="inline-flex items-center gap-2"><Share2 className="size-5" /> LinkedIn এ শেয়ার করো</span></h2>
             <div className="flex rounded-xl bg-surface2 p-1 text-sm font-semibold">
               {(["en", "bn"] as const).map((l) => (
                 <button
@@ -363,16 +379,16 @@ export function Certificate({ id }: { id: string }) {
                 setTimeout(() => setCopied(false), 2000);
               }}
             >
-              {copied ? "✓ কপি হয়েছে!" : "📋 লেখা কপি করো"}
+              {copied ? <><Check className="size-5" /> কপি হয়েছে!</> : <><Copy className="size-5" /> লেখা কপি করো</>}
             </button>
             <a className="btn-ghost" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noreferrer">
-              LinkedIn খোলো ↗
+              LinkedIn খোলো <ExternalLink className="size-4" />
             </a>
           </div>
         </section>
 
         <section className="card p-5">
-          <h2 className="font-bold text-lg mb-3">🐍 তোমার বানানো কোড</h2>
+          <h2 className="font-bold text-lg mb-3"><span className="inline-flex items-center gap-2"><FileCode2 className="size-5" /> তোমার বানানো কোড</span></h2>
           <pre className="font-mono text-[14px] bg-[#1d2038] text-[#e9ebff] rounded-2xl p-4 overflow-x-auto">{finalCode}</pre>
         </section>
       </main>

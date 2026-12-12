@@ -1,3 +1,5 @@
+import { ArrowLeft, ArrowRight, BookOpen, Check, CircleHelp, Eye, FileCode2, Info, Lightbulb, Lock, Play, RotateCcw, Star, Target, Trophy } from "lucide-react";
+import { ChapterIcon, PyBot } from "../components/Icons";
 import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { allLessons, findLesson, XP_LESSON, XP_PROJECT } from "../content/course";
@@ -22,9 +24,9 @@ export function LessonView({ id }: { id: string }) {
     return (
       <div className="min-h-screen grid place-items-center p-6 text-center">
         <div className="card p-8 max-w-sm">
-          <div className="text-5xl">🔒</div>
+          <Lock className="size-12 mx-auto text-soft" />
           <p className="mt-3 text-lg font-semibold">আগের ধাপটা আগে শেষ করো!</p>
-          <button className="btn-blue mt-5" onClick={() => go("")}>← ফিরে যাও</button>
+          <button className="btn-blue mt-5" onClick={() => go("")}><ArrowLeft className="size-4" /> ফিরে যাও</button>
         </div>
       </div>
     );
@@ -126,11 +128,11 @@ function LessonInner({ id }: { id: string }) {
         left={
           <>
             <button onClick={() => go("")} className="btn-ghost !px-3 !py-2 !rounded-xl text-sm" title="হোমে ফেরো">
-              ← হোম
+              <ArrowLeft className="size-4" /> হোম
             </button>
             <div className="min-w-0">
-              <div className="text-xs text-soft font-semibold truncate">
-                {chapter.emoji} {chapter.title}
+              <div className="text-xs text-soft font-semibold truncate flex items-center">
+                <ChapterIcon name={chapter.icon} className="inline size-3.5 -mt-0.5 mr-1" />{chapter.title}
               </div>
               <div className="font-bold truncate">{lesson.title}</div>
             </div>
@@ -152,14 +154,14 @@ function LessonInner({ id }: { id: string }) {
         <div className="flex flex-col gap-3 min-h-0 lg:h-full">
           <div className={`card overflow-hidden flex flex-col min-h-[300px] lg:min-h-0 lg:flex-[3] ${shake ? "shake" : ""}`}>
             <div className="flex items-center justify-between px-4 py-2 border-b-2 border-line bg-surface2">
-              <span className="font-mono text-sm text-soft">🐍 main.py</span>
+              <span className="font-mono text-sm text-soft inline-flex items-center gap-1.5"><FileCode2 className="size-4" /> main.py</span>
               <button
                 className="text-sm text-soft hover:text-ink cursor-pointer"
                 onClick={() => {
                   if (confirm("কোড আবার শুরুর মতো করে দেবো?")) setCode(lesson.starter);
                 }}
               >
-                ↺ আবার শুরু
+                <RotateCcw className="inline size-3.5 -mt-0.5" /> আবার শুরু
               </button>
             </div>
             <div className="flex-1 min-h-0 overflow-auto">
@@ -168,25 +170,25 @@ function LessonInner({ id }: { id: string }) {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <button className="btn-ghost" onClick={onRun} disabled={busy}>▶ চালাও</button>
+            <button className="btn-ghost" onClick={onRun} disabled={busy}><Play className="size-4" /> চালাও</button>
             <button className="btn-primary flex-1 sm:flex-none" onClick={onCheck} disabled={busy}>
-              {busy ? "দেখছি..." : "✓ জমা দাও"}
+              {busy ? "দেখছি..." : <><Check className="size-5" strokeWidth={3} /> জমা দাও</>}
             </button>
             <div className="flex-1" />
             {hintsShown < lesson.hints.length && (
-              <button className="btn-ghost" onClick={() => setHintsShown((h) => h + 1)}>💡 হিন্ট</button>
+              <button className="btn-ghost" onClick={() => setHintsShown((h) => h + 1)}><Lightbulb className="size-4" /> হিন্ট</button>
             )}
             {canShowSolution && (
               <button
                 className="btn-ghost"
                 onClick={() => {
-                  if (confirm("উত্তর দেখলে এই ধাপে অর্ধেক ⭐ পাবে। দেখবে?")) {
+                  if (confirm("উত্তর দেখলে এই ধাপে অর্ধেক পয়েন্ট পাবে। দেখবে?")) {
                     setCode(lesson.solution);
                     setUsedSolution(true);
                   }
                 }}
               >
-                👀 উত্তর দেখাও
+                <Eye className="size-4" /> উত্তর দেখাও
               </button>
             )}
           </div>
@@ -195,7 +197,7 @@ function LessonInner({ id }: { id: string }) {
             <div className="rounded-2xl bg-sunbg border-2 border-sunline p-3 space-y-1.5 pop">
               {lesson.hints.slice(0, hintsShown).map((h, i) => (
                 <div key={i} className="flex gap-2">
-                  <span>💡</span>
+                  <Lightbulb className="size-4 mt-1 shrink-0 text-sunink" />
                   <span className="font-mono text-[15px] whitespace-pre-wrap">{h}</span>
                 </div>
               ))}
@@ -238,7 +240,7 @@ function StepDots({ total, current, doneIds }: { total: number; current: number;
 function StoryBubble({ text }: { text: string }) {
   return (
     <div className="flex gap-3 items-start pop">
-      <div className="text-5xl shrink-0 bob">🤖</div>
+      <PyBot className="size-14 shrink-0" float />
       <div className="relative rounded-3xl rounded-tl-md bg-blue text-white px-5 py-4 text-[17px] leading-relaxed shadow-[0_4px_0_var(--color-blue-dark)]">
         <Rich text={text} />
       </div>
@@ -249,14 +251,14 @@ function StoryBubble({ text }: { text: string }) {
 function LearnCard({ lesson }: { lesson: Lesson }) {
   return (
     <section className="card p-5 space-y-4">
-      <h3 className="font-bold text-soft text-sm tracking-wide">📘 শেখো</h3>
+      <h3 className="font-bold text-soft text-sm tracking-wide"><span className="inline-flex items-center gap-1.5"><BookOpen className="size-4" /> শেখো</span></h3>
       {lesson.learn.map((b, i) => {
         if (b.t === "p") return <p key={i} className="leading-relaxed"><Rich text={b.text} /></p>;
         if (b.t === "code") return <CodeBlock key={i} code={b.code} run={b.run} />;
         if (b.t === "tip")
           return (
             <div key={i} className="rounded-2xl bg-mintbg border-2 border-mintline px-4 py-3 flex gap-2">
-              <span>👉</span>
+              <Info className="size-5 mt-0.5 shrink-0 text-mint-dark" />
               <span className="leading-relaxed"><Rich text={b.text} /></span>
             </div>
           );
@@ -280,7 +282,7 @@ function QuizCard({ quiz }: { quiz: Quiz }) {
   const right = picked === quiz.answer;
   return (
     <section className="card p-5">
-      <h3 className="font-bold text-soft text-sm tracking-wide mb-3">🤔 ছোট্ট প্রশ্ন</h3>
+      <h3 className="font-bold text-soft text-sm tracking-wide mb-3"><span className="inline-flex items-center gap-1.5"><CircleHelp className="size-4" /> ছোট্ট প্রশ্ন</span></h3>
       <p className="font-semibold mb-3"><Rich text={quiz.q} /></p>
       <div className="grid gap-2">
         {quiz.options.map((o, i) => {
@@ -306,7 +308,7 @@ function QuizCard({ quiz }: { quiz: Quiz }) {
       </div>
       {picked !== null && (
         <p className={`mt-3 pop ${right ? "text-mint-dark" : "text-coral"}`}>
-          {right ? "✓ ঠিক! " : "✗ আবার ভাবো। "}
+          {right ? "ঠিক! " : "আবার ভাবো। "}
           {right && <Rich text={quiz.explain} />}
         </p>
       )}
@@ -317,7 +319,7 @@ function QuizCard({ quiz }: { quiz: Quiz }) {
 function TaskCard({ lesson }: { lesson: Lesson }) {
   return (
     <section className="rounded-3xl border-2 border-sunline bg-sunbg p-5">
-      <h3 className="font-bold text-sunink text-sm tracking-wide mb-3">🎯 তোমার কাজ</h3>
+      <h3 className="font-bold text-sunink text-sm tracking-wide mb-3"><span className="inline-flex items-center gap-1.5"><Target className="size-4" /> তোমার কাজ</span></h3>
       <ol className="space-y-2.5">
         {lesson.task.map((t, i) => (
           <li key={i} className="flex gap-3 leading-relaxed">
@@ -328,7 +330,7 @@ function TaskCard({ lesson }: { lesson: Lesson }) {
           </li>
         ))}
       </ol>
-      <p className="text-sm text-sunink mt-4">লেখা শেষ হলে <b>✓ জমা দাও</b> চাপো।</p>
+      <p className="text-sm text-sunink mt-4">লেখা শেষ হলে <b>জমা দাও</b> চাপো।</p>
     </section>
   );
 }
@@ -353,15 +355,15 @@ function SuccessModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm grid place-items-center p-4">
       <div className="card p-8 max-w-sm w-full text-center pop">
-        <div className="text-6xl">{isLastOfProject ? "🏆" : "🎉"}</div>
+        {isLastOfProject ? <Trophy className="size-16 mx-auto text-sun" /> : <PyBot className="size-24 mx-auto" float />}
         <h2 className="text-3xl font-bold mt-3">{isLastOfProject ? "প্রজেক্ট শেষ!" : cheer}</h2>
         <div className="mt-3 inline-block rounded-full bg-sunbg text-sunink font-bold px-4 py-1.5">
-          +{xp} ⭐
+          <Star className="inline size-4 -mt-1 fill-current" /> +{xp}
         </div>
         {isLastOfProject && <p className="text-soft mt-3">তুমি নিজে একটা পুরো প্রোগ্রাম বানিয়েছো!</p>}
         <div className="mt-6 grid gap-2">
           <button ref={ref} className="btn-primary text-lg" onClick={onNext}>
-            {isLastOfProject ? "🏆 সার্টিফিকেট দেখো" : hasNext ? "পরের ধাপ →" : "হোমে যাও"}
+            {isLastOfProject ? "সার্টিফিকেট দেখো" : hasNext ? "পরের ধাপ" : "হোমে যাও"} <ArrowRight className="size-5" />
           </button>
           <button className="text-soft text-sm py-2 cursor-pointer hover:text-ink" onClick={onStay}>
             এখানেই থাকি

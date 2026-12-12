@@ -1,3 +1,4 @@
+import { Play } from "lucide-react";
 import { useState } from "react";
 import { runPython } from "../lib/python";
 import { Output, type OutputState } from "./Output";
@@ -23,9 +24,9 @@ export function CodeBlock({ code, run }: { code: string; run?: boolean }) {
         {run && (
           <button
             onClick={onRun}
-            className="m-2 shrink-0 rounded-xl bg-blue/10 text-blue-dark font-semibold text-sm px-3 py-1.5 hover:bg-blue/20 cursor-pointer"
+            className="m-2 shrink-0 inline-flex items-center gap-1 rounded-xl bg-blue/10 text-blue-dark font-semibold text-sm px-3 py-1.5 hover:bg-blue/20 cursor-pointer"
           >
-            ▶ চালাও
+            <Play className="size-3.5" /> চালাও
           </button>
         )}
       </div>

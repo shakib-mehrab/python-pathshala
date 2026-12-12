@@ -1,3 +1,7 @@
+export type ChapterIcon =
+  | "terminal" | "box" | "branch" | "repeat" | "list" | "puzzle" | "book" | "sparkles"
+  | "calculator" | "target" | "card" | "wallet";
+
 export type Block =
   | { t: "p"; text: string }
   | { t: "code"; code: string; run?: boolean }
@@ -31,7 +35,7 @@ export type Lesson = {
 export type Chapter = {
   id: string;
   kind: "learn" | "project";
-  emoji: string;
+  icon: ChapterIcon;
   title: string;
   desc: string;
   lessons: Lesson[];

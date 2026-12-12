@@ -1,3 +1,4 @@
+import { Flame, Moon, Star, Sun } from "lucide-react";
 import type { ReactNode } from "react";
 import { streakNow, totalXp, useProgress } from "../lib/progress";
 import { toggleTheme, useDark } from "../lib/theme";
@@ -8,9 +9,9 @@ export function ThemeToggle() {
     <button
       onClick={toggleTheme}
       title={dark ? "আলো মোড" : "অন্ধকার মোড"}
-      className="size-9 rounded-full grid place-items-center bg-surface2 hover:brightness-95 cursor-pointer text-lg"
+      className="size-9 rounded-full grid place-items-center bg-surface2 hover:brightness-95 cursor-pointer text-ink"
     >
-      {dark ? "☀️" : "🌙"}
+      {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
     </button>
   );
 }
@@ -19,11 +20,11 @@ export function Stats() {
   const p = useProgress();
   return (
     <div className="flex items-center gap-2 text-[15px] font-bold">
-      <span className="rounded-full bg-firebg text-[#e8701a] px-3 py-1" title="টানা কয়দিন শিখছো">
-        🔥 {streakNow(p)}
+      <span className="inline-flex items-center gap-1 rounded-full bg-firebg text-[#e8701a] px-3 py-1" title="টানা কয়দিন শিখছো">
+        <Flame className="size-4" /> {streakNow(p)}
       </span>
-      <span className="rounded-full bg-sunbg text-sunink px-3 py-1" title="তোমার পয়েন্ট">
-        ⭐ {totalXp(p)}
+      <span className="inline-flex items-center gap-1 rounded-full bg-sunbg text-sunink px-3 py-1" title="তোমার পয়েন্ট">
+        <Star className="size-4 fill-current" /> {totalXp(p)}
       </span>
     </div>
   );
