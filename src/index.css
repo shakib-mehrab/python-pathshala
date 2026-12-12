@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Hind Siliguri", ui-monospace, monospace;
+  --color-ink: #1f2340;
+  --color-soft: #6b7194;
+  --color-paper: #f6f5fb;
+  --color-blue: #3a6fd8;
+  --color-blue-dark: #2b56ad;
+  --color-sun: #ffd23f;
+  --color-mint: #22c08a;
+  --color-mint-dark: #149a6d;
+  --color-coral: #ff6b6b;
+  --color-surface: #ffffff;
+  --color-surface2: #f6f6fc;
+  --color-line: #e7e6f2;
+  --color-tint: #eef1fb;
+  --color-sunbg: #fff8dc;
+  --color-sunbg2: #fff1c2;
+  --color-sunline: #f3dc90;
+  --color-sunink: #9a7600;
+  --color-mintbg: #effbf5;
+  --color-mintline: #c9efdc;
+  --color-firebg: #fff3e8;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+  --color-ink: #eceefe;
+  --color-soft: #a3a8c8;
+  --color-paper: #12142a;
+  --color-surface: #1b1e37;
+  --color-surface2: #23274a;
+  --color-line: #2e3359;
+  --color-tint: #263063;
+  --color-sunbg: #2f2a17;
+  --color-sunbg2: #3a3216;
+  --color-sunline: #5c4d1c;
+  --color-sunink: #f2cf58;
+  --color-mintbg: #13302a;
+  --color-mintline: #1e5144;
+  --color-firebg: #3a2617;
+}
+.dark .text-blue-dark,
+.dark code.inline {
+  color: #a9c1ff;
+}
+.dark .text-mint-dark {
+  color: #4fdcaa;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold transition active:translate-y-[2px] disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none;
+}
+@utility btn-primary {
+  @apply btn bg-mint text-white shadow-[0_4px_0_var(--color-mint-dark)] hover:brightness-105 active:shadow-none;
+}
+@utility btn-blue {
+  @apply btn bg-blue text-white shadow-[0_4px_0_var(--color-blue-dark)] hover:brightness-105 active:shadow-none;
+}
+@utility btn-ghost {
+  @apply btn bg-surface text-ink border-2 border-line shadow-[0_3px_0_var(--color-line)] hover:bg-surface2 active:shadow-none;
+}
+
+.card {
+  @apply bg-surface rounded-3xl border-2 border-line;
+}
+
+code.inline {
+  @apply font-mono text-[0.88em] bg-tint text-blue-dark px-1.5 py-0.5 rounded-md whitespace-pre-wrap;
+}
+
+.cm-editor {
+  height: 100%;
+}
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 0.35s ease-out; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.3s ease-in-out 2; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.bob { animation: bob 2.4s ease-in-out infinite; }
